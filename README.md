@@ -1,4 +1,4 @@
-# RideTube
+# BMW ID Cockpit Tube
 
 > **Experimental and unofficial.** RideTube is an unofficial client for YouTube. It is not affiliated with,
 > endorsed by or sponsored by Google or YouTube. Use it at your own risk. You are responsible for following
@@ -61,6 +61,8 @@ Node.js 22 that RideTube's service runs on. Then install RideTube. The Store ins
   the next video. For the cluster,
   set Instrument cluster > Central display area to Map view in the car. The cluster output uses the same
   parked-only picture gate as the iDrive screen.
+  The cluster video output implementation was developed with [RideTube](https://github.com/JustAnotherPU/ridetube)
+  as a reference.
 - **Show members-only videos**: off by default. A channel can also be hidden from its page.
 - **SponsorBlock**, per category: skip, show a Skip button, or off.
 - **Parked: pause when the 12 V battery is under** 60, 65 (default) or 70 %, or never.
