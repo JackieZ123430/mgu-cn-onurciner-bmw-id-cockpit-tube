@@ -1,6 +1,6 @@
 'use strict';
 /**
- * RideTube - search and play videos through the car daemon jap-ridetube-d (ytd.js, a root service), which
+ * CockpitTube - search and play videos through the car daemon jap-ridetube-d (ytd.js, a root service), which
  * fetches them on the car itself, plays the sound through BMW's own media player (the car's audio source)
  * and decodes the picture (ytdec) into
  * /dev/shm/mgu-video-ridetube, which the renderer (mgu-render) draws in this app's layer (op 19).
@@ -165,7 +165,7 @@ mgu.run({
 
         function info() {
             let s;
-            if (!model.connected) s = 'The RideTube service (jap-ridetube-d) is not running';
+            if (!model.connected) s = 'The CockpitTube service (jap-ridetube-d) is not running';
             else if (model.searchError) s = 'Search: ' + model.searchError;
             else if (model.error) s = 'Error: ' + model.error;
             else if (model.active()) s = (model.state === 'preparing' ? 'Preparing ' + Math.round(model.pct) + ' %: ' : model.state === 'paused' ? 'Paused: ' : 'Playing: ') + model.title;
@@ -381,7 +381,7 @@ mgu.run({
         const tri = (cv, cx, cy, s, c) => cv.quad([[cx - s * 0.38, cy - s / 2], [cx + s * 0.5, cy], [cx - s * 0.38, cy + s / 2], [cx - s * 0.38, cy - s / 2]], c);
         // Try again: a circle arrow (cv.arc's ring, its head at the top)
         const retryGlyph = (cv, cx, cy, r, c) => { cv.arc(cx, cy, r - 5, r, 40, 340, c); cv.quad([[cx - 4, cy - r - 9], [cx + 10, cy - r + 2], [cx - 4, cy - r + 12], [cx - 4, cy - r - 9]], c); };
-        // RideTube's mark: a cyan screen outline with the pink play mark in it
+        // CockpitTube's mark: a cyan screen outline with the pink play mark in it
         const logo = (cv, cx, cy, w) => { cv.strokeRoundRect(cx - w / 2, cy - w * 0.33, w, w * 0.66, w * 0.16, Math.max(3, Math.round(w * 0.06)), C.cyan); tri(cv, cx + w * 0.04, cy, w * 0.32, C.red); };
 
         /* the left rail: Search, Home, Subscriptions, Watch later */
@@ -605,15 +605,15 @@ mgu.run({
             return moved;
         });
 
-        // a message in the middle of the page (RideTube's mark over it), a grey line under it
+        // a message in the middle of the page (the app mark over it), a grey line under it
         const MID = (RAIL_W + W) / 2;
         function say(cv, msg, sub) {
             if (browsing()) logo(cv, MID, 200, 76);
             cv.text(fit(cv, msg, 34, 1360, LIT), browsing() ? MID : W / 2, 290, 34, '#ffffff', { literal: true, align: 'center' });
             if (sub) cv.text(fit(cv, sub, 24, 1360, LIT), browsing() ? MID : W / 2, 336, 24, C.dim, { literal: true, align: 'center' });
         }
-        const OFF = 'The RideTube service (jap-ridetube-d) is not running';
-        const OFF2 = 'Install the RideTube service (jap-ridetube-d) from the MGU Store';
+        const OFF = 'The CockpitTube service (jap-ridetube-d) is not running';
+        const OFF2 = 'Install the CockpitTube service (jap-ridetube-d) from the MGU Store';
         function drawResults(cv) {
             if (!model.connected) return say(cv, OFF, OFF2);
             if (model.searching) return say(cv, 'Searching "' + model.q + '"...');
@@ -684,7 +684,7 @@ mgu.run({
                 if (it && it.channel) cv.text(fit(cv, it.channel, 22, BOX.w - 60, LIT), BOX.x + 30, BOX.y + 82, 22, '#cccccc', LIT);
             }
             let mid = null;
-            if (!model.connected) mid = 'The RideTube service (jap-ridetube-d) is not running';
+            if (!model.connected) mid = 'The CockpitTube service (jap-ridetube-d) is not running';
             else if (model.state === 'preparing') {
                 const p = Math.max(0, Math.min(100, model.pct || 0));
                 cv.circle(cx, cy - 20, 54, '#00000099');
@@ -726,7 +726,7 @@ mgu.run({
         function drawPodcast(cv, SW, SH, LX, tg, run, live) {
             cv.fillRect(0, 0, SW, SH, C.bg);
             const x0 = LX + 46, top = 40, ch = model.channel || (model.item(model.id) || {}).channel;
-            cv.text('RideTube', x0, top + 30, 34, '#ffffff', LITB);
+            cv.text('CockpitTube', x0, top + 30, 34, '#ffffff', LITB);
             const chip = 'Podcast mode · driving', cw = cv.textWidth(chip, 22, LIT) + 40;
             cv.roundRect(x0 + 170, top, cw, 40, 20, C.ph);
             cv.text(chip, x0 + 170 + cw / 2, top + 28, 22, C.dim, { literal: true, align: 'center' });
@@ -957,6 +957,6 @@ mgu.run({
             return ui.image('VIEW_GFX', last);
         }
         ctx.loop('VIEW', 10, render);
-        log.info('ridetube app started');
+        log.info('CockpitTube app started');
     },
 });

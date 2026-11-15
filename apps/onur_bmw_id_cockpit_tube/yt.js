@@ -1,6 +1,6 @@
 'use strict';
 /**
- * yt.js - RideTube's link to the car daemon jap-ridetube-d (ytd.js) and its playback state.
+ * yt.js - the app's link to the car daemon jap-ridetube-d (ytd.js) and its playback state.
  *
  *   Ctl    the control socket /run/jap-ridetube-d/ctl.sock: JSON lines, reconnects every 2 s.
  *          App -> daemon: search{q} thumb{id} play{id,rect:"WxH",fill,output?} pause resume seek{ms} stop quality{quality} fill{on} video{on} status
@@ -249,7 +249,7 @@ class Model {
     /** a search with no answer after ms: an error, never a screen waiting for ever */
     checkSearch(now, ms) {
         if (!this.searching || now - this.searchT < ms) return false;
-        this.searching = false; this.searchError = 'No answer from the RideTube service';
+        this.searching = false; this.searchError = 'No answer from the CockpitTube service';
         this._changed();
         return true;
     }
@@ -259,7 +259,7 @@ class Model {
         this.q = q; this.searching = true; this.searchError = null; this.searchT = Date.now();
         this._changed();
         if (this.send({ cmd: 'search', q })) return true;
-        this.searching = false; this.searchError = 'The RideTube service (jap-ridetube-d) is not running';
+        this.searching = false; this.searchError = 'The CockpitTube service (jap-ridetube-d) is not running';
         return false;
     }
     /** it: the tile tapped ({title, channel}), else the lists' item: shown until the daemon says its own title */
@@ -305,14 +305,14 @@ class Model {
         f.loading = true; f.error = null; f.t = Date.now();
         this._changed();
         if (this.send({ cmd: 'feed', which })) return true;
-        f.loading = false; f.error = 'The RideTube service (jap-ridetube-d) is not running';
+        f.loading = false; f.error = 'The CockpitTube service (jap-ridetube-d) is not running';
         return false;
     }
     /** a feed with no answer after ms: an error, as for searches */
     checkFeeds(now, ms) {
         let any = false;
         FEEDS.map((w) => this.feeds[w]).concat([this.chans, this.chan])
-            .forEach((f) => { if (f && f.loading && now - f.t >= ms) { f.loading = false; f.error = 'No answer from the RideTube service'; any = true; } });
+            .forEach((f) => { if (f && f.loading && now - f.t >= ms) { f.loading = false; f.error = 'No answer from the CockpitTube service'; any = true; } });
         if (any) this._changed();
         return any;
     }
@@ -328,7 +328,7 @@ class Model {
         c.loading = true; c.error = null; c.t = Date.now();
         this._changed();
         if (this.send({ cmd: 'channels' })) return true;
-        c.loading = false; c.error = 'The RideTube service (jap-ridetube-d) is not running';
+        c.loading = false; c.error = 'The CockpitTube service (jap-ridetube-d) is not running';
         return false;
     }
     /** the channels whose name starts with q (one letter or digit), else holds q (also the @handle); case and accents aside */
@@ -347,7 +347,7 @@ class Model {
         c.loading = true; c.error = null; c.t = Date.now();
         this._changed();
         if (this.send({ cmd: 'channel', id })) return true;
-        c.loading = false; c.error = 'The RideTube service (jap-ridetube-d) is not running';
+        c.loading = false; c.error = 'The CockpitTube service (jap-ridetube-d) is not running';
         return false;
     }
     /** video wanted (player on screen and the car parked): tells the daemon when that changes */

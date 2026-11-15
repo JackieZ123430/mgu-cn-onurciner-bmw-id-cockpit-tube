@@ -3,7 +3,7 @@
 (without node_modules/oap-sdk: the head unit makes it from an app already on the car), the service's tool kit
 and the app icon. jap-node22 (required by jap-ridetube-d) comes from the JustAnotherPU/mgu-apps source. Upload every file of dist/release/ as an asset of a GitHub release tagged `catalog`.
 
-Build first:  python3 kit/tools/build.py jap_ridetube                      (dist/jap_ridetube@<v>.tgz)
+Build first:  python3 kit/tools/build.py onur_bmw_id_cockpit_tube          (dist/onur_bmw_id_cockpit_tube@<v>.tgz)
               (cd native/ytdec && make target)
               (cd native/jap-ridetube-d && MGU_STORE=... ./build.sh)      (its dist/)
 Then:         python3 tools/release.py [--base URL]
@@ -13,8 +13,8 @@ release. For a private repository, list the assets' API URLs instead (docs/PUBLI
 import argparse, gzip, hashlib, io, json, os, shutil, sys, tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'JustAnotherPU/ridetube'
-APP = 'jap_ridetube'
+REPO = 'onurciner/bmw-id-cockpit-tube'
+APP = 'onur_bmw_id_cockpit_tube'
 TOOLS = ('jap-ridetube-d',)
 
 

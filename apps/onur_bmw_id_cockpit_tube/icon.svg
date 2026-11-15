@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <!-- RideTube: a night road running to the horizon under a glowing screen with a rounded play mark. -->
+  <!-- CockpitTube: a night road running to the horizon under a glowing screen with a rounded play mark. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0a0f26"/>
