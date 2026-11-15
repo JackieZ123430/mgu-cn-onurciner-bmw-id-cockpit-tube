@@ -43,12 +43,15 @@ the car, over the car's own internet connection:
 In the MGU Store, add the source
 
 ```
-onurciner/bmw-id-cockpit-tube:releases
+JustAnotherPU/ridetube:releases
 ```
 
-Add `JustAnotherPU/mgu-apps:releases` too (it is a default source once accepted): it has `jap-node22`, the
-Node.js 22 that the app's service runs on. Then install CockpitTube. The Store installs its service
-(`jap-ridetube-d`, the player, the yt-dlp fetcher and the video decoder) and, from mgu-apps, `jap-node22` with it.
+This source provides the `jap-ridetube-d` service. Add `JustAnotherPU/mgu-apps:releases` too for `jap-node22`,
+and `cauliflowermossgrape/idrive7-apps` for `mgu-inputgate` if it is not already in your sources.
+
+Then add `onurciner/bmw-id-cockpit-tube` as a GitHub source and select the `main` branch. Install **CockpitTube**.
+The Store builds the app on the head unit using its stock BMW app as the SDK donor, then installs the required
+service and renderer components from their sources.
 
 ## Settings
 
@@ -106,9 +109,14 @@ One car only so far. Reports from other cars are welcome in the issues.
 | `kit/` | the idrive7-apps app kit, trimmed to the modules this app uses |
 | `native/jap-ridetube-d` | the service on the car: player, fetcher, account, search, thumbnails |
 | `native/ytdec` | the H.264 decoder that draws into the renderer's video layer |
+| `mgu-repo.json` | exposes CockpitTube as a branch source; its build runs on the head unit |
 | `tools/release.py` | lays out the Store catalog (`catalog.json` and its assets) |
 
 ## Build and test on a computer
+
+For direct installation from the `main` branch, the Store builds the app on the head unit from `mgu-repo.json`;
+no local SDK extraction or `catalog` release is needed. The steps below are for building and publishing release
+artifacts from a computer.
 
 ```sh
 node kit/tools/test_runtime.js && node kit/tools/test_life.js && node kit/tools/test_parked.js \
