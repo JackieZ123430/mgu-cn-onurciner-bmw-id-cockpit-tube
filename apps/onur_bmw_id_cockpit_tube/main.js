@@ -173,7 +173,14 @@ mgu.run({
             ui.text('MAIN_INFO', s);
         }
         info();
-        setInterval(() => { try { model.checkSearch(Date.now(), SEARCH_MS); model.checkFeeds(Date.now(), FEED_MS); if (ui.isVisible('MAIN')) info(); } catch (e) { log.error('info', e); } }, 1000);
+        setInterval(() => { try {
+            const now = Date.now();
+            const searchExpired = model.checkSearch(now, SEARCH_MS);
+            const feedExpired = model.checkFeeds(now, FEED_MS);
+            const expired = searchExpired || feedExpired;
+            if (expired) changed();
+            if (ui.isVisible('MAIN')) info();
+        } catch (e) { log.error('info', e); } }, 1000);
 
         /* ---------- playing ---------- */
         // the decoder's picture size. Full-screen layout: the whole screen, for the full view (ytdec fits, or

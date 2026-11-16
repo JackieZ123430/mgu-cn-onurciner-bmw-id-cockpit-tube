@@ -80,7 +80,7 @@ def main():
     comps = [{
         'id': APP, 'kind': 'app', 'title': app['title'], 'description': app['description'], 'version': app['version'],
         'artifact': artifact(os.path.join(out, os.path.basename(pkg)), a.base),
-        'requires': {'jap-ridetube-d': tools['jap-ridetube-d']['version'], 'mgu-render': '0.6.11', 'cluster-render': '0.4.0', 'mgu-inputgate': '1.0.0'},
+        'requires': {'jap-ridetube-d': '0.3.9', 'mgu-render': '0.6.11', 'cluster-render': '0.4.0', 'mgu-inputgate': '1.0.0'},
         'uninstallable': True, 'mguHmi': ['ID7'], 'icon': icon, 'iconSha256': sha256(os.path.join(out, icon)),
     }]
     for t, c in tools.items():
